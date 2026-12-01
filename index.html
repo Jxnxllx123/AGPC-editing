@@ -405,6 +405,7 @@
 
 
                 
+        
         <!-- ANNOUNCEMENTS SECTION -->
         <section class="announcements-section">
         
@@ -426,40 +427,45 @@
                         What's Happening
                     </h2>
         
-                    <p data-en="The latest news and updates from our church family."
-                       data-zh="了解我们教会大家庭的最新消息与活动资讯。">
-                        The latest news and updates from our church family.
+                    <p data-en="Discover the latest announcements and updates from our church family."
+                       data-zh="了解我们教会大家庭的最新公告与消息。">
+                        Discover the latest announcements and updates
+                        from our church family.
                     </p>
         
                 </div>
         
-                <!-- Announcement Carousel -->
-                <div class="swiper announcements-swiper">
+                <!-- Poster Carousel -->
+                <div class="announcements-gallery">
         
-                    <div class="swiper-wrapper" id="announcements-list">
-                        <!-- Announcement images will be added by JavaScript -->
+                    <div class="swiper announcements-swiper">
+        
+                        <div class="swiper-wrapper" id="announcements-list">
+                            <!-- Posters populated by announcements-ui.js -->
+                        </div>
+        
                     </div>
         
-                </div>
+                    <!-- Carousel Navigation -->
+                    <div class="announcements-controls">
         
-                <!-- Carousel Controls -->
-                <div class="announcements-controls">
+                        <div class="announcements-pagination"></div>
         
-                    <div class="announcements-pagination"></div>
+                        <div class="announcements-navigation">
         
-                    <div class="announcements-navigation">
+                            <button class="announcements-prev"
+                                    type="button"
+                                    aria-label="Previous announcement">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
         
-                        <button class="announcements-prev"
-                                type="button"
-                                aria-label="Previous announcement">
-                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                        </button>
+                            <button class="announcements-next"
+                                    type="button"
+                                    aria-label="Next announcement">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
         
-                        <button class="announcements-next"
-                                type="button"
-                                aria-label="Next announcement">
-                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                        </button>
+                        </div>
         
                     </div>
         
