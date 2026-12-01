@@ -483,20 +483,13 @@ function renderMinistryPanel(button) {
    /* =====================================
    MUSIC MINISTRY
    ===================================== */
-
+   
    if (ministry === "music") {
    
        const music = data.music;
    
        const item = music.find(entry =>
            entry.id === panelKey
-       );
-   
-       updateMinistryMainImage(
-           section,
-           item,
-           lang,
-           "Images/Ministries/music.png"
        );
    
        if (item) {
@@ -555,20 +548,13 @@ function renderMinistryPanel(button) {
    /* =====================================
    OUTREACH & MISSIONS
    ===================================== */
-
+   
    if (ministry === "outreach") {
    
        const outreach = data.outreach;
    
        const item = outreach.find(entry =>
            entry.id === panelKey
-       );
-   
-       updateMinistryMainImage(
-           section,
-           item,
-           lang,
-           "Images/Ministries/outreach.png"
        );
    
        if (item) {
@@ -580,7 +566,7 @@ function renderMinistryPanel(button) {
                    "editorial-empty",
                    lang === "zh"
                        ? "相关资料暂未提供。"
-                       : "Details are not available yet."
+                       : "Details for this section are not available yet."
                )
            );
        }
