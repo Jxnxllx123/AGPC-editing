@@ -1371,82 +1371,107 @@
         height: 44px;
     }
 
+
 /* =========================================
    ANNOUNCEMENTS SECTION
 ========================================= */
 
 .announcements-section {
-    padding: 90px 0;
-    background: var(--bg-light, #F8F5F1);
+    --announcement-cream: #F5EFEB;
+    --announcement-ink: #2F4156;
+    --announcement-clay: #B96F53;
+    --announcement-blue: #567C8D;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(4rem, 7vw, 6rem) 1.5rem;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 15%,
+            rgba(200, 217, 230, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #F8F5F1,
+            #F5EFEB
+        );
 }
 
-
-/* =========================================
-   SECTION HEADING
-========================================= */
+/* Heading */
 
 .announcements-heading {
     text-align: center;
-    margin-bottom: 42px;
+    margin-bottom: 3rem;
 }
 
 .announcements-eyebrow {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 
-    color: var(--brand-primary, #567C8D);
-    font-size: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    color: var(--announcement-clay);
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 2px;
-
-    margin-bottom: 14px;
+    letter-spacing: 0.12em;
 }
 
 .announcements-eyebrow-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-
-    background: var(--brand-primary, #567C8D);
+    background: var(--announcement-clay);
 }
 
 .announcements-heading h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
 
-    color: var(--brand-dark, #2F4156);
-
-    margin-bottom: 12px;
+    color: var(--announcement-ink);
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 400;
 }
 
 .announcements-heading p {
-    color: var(--text-main, #2F4156);
-    opacity: 0.75;
+    max-width: 600px;
+    margin: 0 auto;
 
-    margin: 0;
+    color: #526575;
+    font-size: 1.1rem;
+    line-height: 1.8;
 }
 
+/* Poster gallery */
 
-/* =========================================
-   ANNOUNCEMENT IMAGE CAROUSEL
-========================================= */
+.announcements-gallery {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
 
 .announcements-swiper {
     width: 100%;
-    max-width: 950px;
-
     aspect-ratio: 16 / 9;
     max-height: 560px;
 
-    margin: 0 auto;
-
     overflow: hidden;
-    border-radius: 12px;
 
-    background: var(--brand-beige, #F5EFEB);
+    border: 1px solid #E5D9CF;
+    border-radius: 10px;
+
+    background: #FFF9F0;
+
+    box-shadow:
+        0 18px 45px rgba(47, 65, 86, 0.10);
 }
+
+/* Individual posters */
 
 .announcements-swiper .swiper-slide {
     display: flex;
@@ -1468,90 +1493,109 @@
     user-select: none;
 }
 
-
-/* =========================================
-   CAROUSEL CONTROLS
-========================================= */
+/* Navigation area */
 
 .announcements-controls {
-    max-width: 950px;
-
-    margin: 22px auto 0;
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+
+    margin-top: 1.5rem;
 }
 
-
-/* Pagination dots */
+/* Pagination */
 
 .announcements-pagination {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .announcements-pagination .swiper-pagination-bullet {
     width: 7px;
     height: 7px;
 
-    background: var(--brand-primary, #567C8D);
+    background: var(--announcement-blue);
     opacity: 0.3;
 }
 
 .announcements-pagination .swiper-pagination-bullet-active {
-    width: 22px;
+    width: 24px;
 
     border-radius: 10px;
+    background: var(--announcement-clay);
     opacity: 1;
 }
 
-
-/* Navigation arrows */
+/* Minimalist arrow buttons */
 
 .announcements-navigation {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 1.25rem;
 }
 
 .announcements-navigation button {
-    width: 42px;
-    height: 42px;
-
-    border: 1px solid var(--brand-primary, #567C8D);
-    border-radius: 50%;
-
-    background: transparent;
-    color: var(--brand-dark, #2F4156);
-
     display: flex;
     align-items: center;
     justify-content: center;
 
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+
+    color: var(--announcement-ink);
+    font-size: 1.4rem;
+
     cursor: pointer;
 
-    transition: all 0.3s ease;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .announcements-navigation button:hover {
-    background: var(--brand-primary, #567C8D);
-    color: var(--brand-white, #FFFFFF);
+    background: transparent;
+    color: var(--announcement-clay);
 }
 
+.announcements-prev:hover {
+    transform: translateX(-3px);
+}
 
-/* =========================================
-   MOBILE RESPONSIVENESS
-========================================= */
+.announcements-next:hover {
+    transform: translateX(3px);
+}
 
-@media (max-width: 768px) {
+.announcements-navigation button:focus-visible {
+    outline: 2px solid var(--announcement-clay);
+    outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
 
     .announcements-section {
-        padding: 65px 0;
+        padding: 3.5rem 1.25rem;
     }
 
     .announcements-heading {
-        margin-bottom: 28px;
+        margin-bottom: 2rem;
+    }
+
+    .announcements-heading h2 {
+        font-size: 2.5rem;
+    }
+
+    .announcements-heading p {
+        font-size: 1rem;
     }
 
     .announcements-swiper {
@@ -1560,15 +1604,20 @@
     }
 
     .announcements-controls {
-        margin-top: 16px;
+        margin-top: 1rem;
+    }
+
+    .announcements-navigation {
+        gap: 0.75rem;
     }
 
     .announcements-navigation button {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
     }
 
 }
+
 
 
     /* ================================================
