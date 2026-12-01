@@ -10,23 +10,38 @@
    5. Adds pagination indicators.
 ========================================= */
 
+
+/* =========================================
+   AGPC ANNOUNCEMENTS CAROUSEL
+========================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const announcementContainer =
         document.getElementById("announcements-list");
 
-    // Stop if this page doesn't contain the announcements section
-    if (!announcementContainer) return;
+    const announcementSection =
+        document.querySelector(".announcements-section");
 
-    // Stop if there are no announcements
-    if (!ANNOUNCEMENTS || ANNOUNCEMENTS.length === 0) {
-        document.querySelector(".announcements-section").style.display = "none";
+    const swiperElement =
+        document.querySelector(".announcements-swiper");
+
+    // Check that the section exists
+    if (!announcementContainer || !announcementSection || !swiperElement) {
         return;
     }
 
+    // Check that announcement data exists
+    if (typeof ANNOUNCEMENTS === "undefined" ||
+        !Array.isArray(ANNOUNCEMENTS) ||
+        ANNOUNCEMENTS.length === 0) {
+
+        announcementSection.style.display = "none";
+        return;
+    }
 
     /* =====================================
-       1. DISPLAY ANNOUNCEMENT IMAGES
+       1. CREATE POSTER SLIDES
     ===================================== */
 
     announcementContainer.innerHTML = ANNOUNCEMENTS.map(function (item) {
@@ -35,8 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="swiper-slide">
                 <img
                     src="${item.image}"
-                    alt="${item.alt}"
-                    loading="lazy"
+                    alt="${item.alt || 'Church announcement'}"
                     draggable="false"
                 >
             </div>
@@ -46,23 +60,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       2. INITIALISE SWIPER
+       2. CHECK NUMBER OF POSTERS
+    ===================================== */
+
+    const hasMultipleAnnouncements =
+        ANNOUNCEMENTS.length > 1;
+
+    const controls =
+        document.querySelector(".announcements-controls");
+
+    if (!hasMultipleAnnouncements && controls) {
+        controls.style.display = "none";
+    }
+
+
+    /* =====================================
+       3. INITIALISE SWIPER
     ===================================== */
 
     const shouldReduceMotion =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const hasMultipleAnnouncements = ANNOUNCEMENTS.length > 1;
-
-    new Swiper(".announcements-swiper", {
+    new Swiper(swiperElement, {
 
         slidesPerView: 1,
         spaceBetween: 20,
 
-        // Loop only when there is more than one announcement
         loop: hasMultipleAnnouncements,
 
-        // Automatically move to the next announcement
         autoplay: hasMultipleAnnouncements && !shouldReduceMotion
             ? {
                 delay: 5000,
@@ -71,40 +96,24 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             : false,
 
-        // Pagination dots
         pagination: {
             el: ".announcements-pagination",
-            clickable: false
+            clickable: true
         },
 
-        // Previous and next buttons
         navigation: {
             nextEl: ".announcements-next",
             prevEl: ".announcements-prev"
         },
 
-        // Smooth transition
         speed: 700,
 
-        // Allow touch/swipe on mobile
         allowTouchMove: hasMultipleAnnouncements,
 
-        // Keyboard navigation
         keyboard: {
             enabled: true
         }
 
     });
-
-
-    /* =====================================
-       3. HIDE CONTROLS IF ONLY ONE IMAGE
-    ===================================== */
-
-    if (!hasMultipleAnnouncements) {
-
-        document.querySelector(".announcements-controls").style.display = "none";
-
-    }
 
 });
