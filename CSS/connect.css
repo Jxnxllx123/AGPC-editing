@@ -1,1 +1,199 @@
 
+/* ==========================
+   CONNECT PAGE
+========================== */
+
+/* Hero Section */
+.hero-connect {
+    background: linear-gradient(135deg, #f5f0e8, #e9dfd0) !important;
+    padding: 90px 20px !important;
+}
+
+.hero-connect h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: #354b3c;
+    margin-bottom: 15px;
+}
+
+.hero-connect p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.15rem;
+    color: #666;
+}
+
+/* Main Content */
+.content-section {
+    background-color: #faf9f6;
+    padding: 70px 0 !important;
+}
+
+/* Contact Information */
+.content-section .row:first-child {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.content-section .row:first-child .col-md-4 {
+    padding: 30px 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8e3da;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-section .row:first-child .col-md-4:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.content-section h5 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: #354b3c;
+    margin-bottom: 15px;
+}
+
+.content-section p {
+    font-family: 'Roboto', sans-serif;
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Social Media */
+.content-section .row:nth-child(2) {
+    padding: 30px 0;
+}
+
+.content-section .btn-outline-primary {
+    color: #354b3c;
+    border-color: #354b3c;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.content-section .btn-outline-primary:hover {
+    background-color: #354b3c;
+    border-color: #354b3c;
+    color: #fff;
+}
+
+/* Contact Form */
+#contactForm {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #e8e3da;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+#contactForm .form-control {
+    border: 1px solid #ddd8ce;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    background-color: #fcfbf9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contactForm .form-control:focus {
+    border-color: #718875;
+    box-shadow: 0 0 0 3px rgba(113, 136, 117, 0.15);
+    outline: none;
+}
+
+#contactForm textarea {
+    resize: vertical;
+}
+
+#contactForm .btn-primary {
+    background-color: #354b3c;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 35px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#contactForm .btn-primary:hover {
+    background-color: #526d59;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    background-color: #354b3c;
+    color: #f5f0e8;
+    padding: 35px 15px;
+    margin-top: 0 !important;
+}
+
+.footer p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.footer a {
+    color: #e8d8b8;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-connect {
+        padding: 65px 15px !important;
+    }
+
+    .hero-connect h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-connect p {
+        font-size: 1rem;
+    }
+
+    .content-section {
+        padding: 45px 15px !important;
+    }
+
+    .content-section .row:first-child .col-md-4 {
+        margin-bottom: 15px;
+    }
+
+    #contactForm {
+        padding: 25px 20px;
+    }
+
+    .footer {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-connect h1 {
+        font-size: 1.9rem;
+    }
+
+    .content-section h5 {
+        font-size: 1.25rem;
+    }
+
+    #contactForm {
+        padding: 20px 15px;
+    }
+}
+
