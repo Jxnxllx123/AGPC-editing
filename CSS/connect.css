@@ -1,721 +1,209 @@
 
-/* =====================================================
-   CONNECT PAGE — AGPC
-   Warm editorial design
-   Matches homepage visual identity
-===================================================== */
+/* =====================================
+   CONNECT PAGE
+===================================== */
 
-
-/* =====================================================
-   01. CONNECT PAGE COLOUR SYSTEM
-===================================================== */
-
-:root {
-    --connect-ink: #2F4156;
-    --connect-ink-soft: #526575;
-
-    --connect-cream: #FAF6F0;
-    --connect-paper: #FFF9F0;
-    --connect-white: #FFFFFF;
-
-    --connect-clay: #B96F53;
-    --connect-clay-light: #D99375;
-
-    --connect-blue: #C8D9E6;
-    --connect-blue-dark: #567C8D;
-
-    --connect-border: #E5D9CF;
-    --connect-muted: #7C898F;
+/* General page styling */
+body {
+    background-color: #fff;
 }
 
-
-/* =====================================================
-   02. CONNECT HERO
-   Editorial typography hero
-===================================================== */
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .hero-connect {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 65vh;
-    padding: clamp(5rem, 10vw, 9rem) 1.5rem;
-
-    background:
-        radial-gradient(
-            ellipse at 10% 15%,
-            rgba(200, 217, 230, 0.16),
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #2F4156 0%,
-            #354D63 100%
-        ) !important;
-
-    color: var(--connect-paper);
+    background-color: #f7f6f2;
+    padding: 110px 20px !important;
     text-align: center;
 }
 
-/* Decorative organic shape */
-
-.hero-connect::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    top: -8rem;
-    right: -7rem;
-
-    width: clamp(18rem, 35vw, 32rem);
-    aspect-ratio: 1;
-
-    border: 1px solid rgba(200, 217, 230, 0.22);
-    border-radius: 42% 58% 63% 37% / 43% 40% 60% 57%;
-
-    transform: rotate(25deg);
-}
-
-.hero-connect::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    bottom: -10rem;
-    left: -6rem;
-
-    width: 22rem;
-    height: 22rem;
-
-    border-radius: 50%;
-    background: rgba(185, 111, 83, 0.12);
-
-    filter: blur(2px);
-}
-
-.hero-connect .container {
-    position: relative;
-    z-index: 1;
-
-    width: 100%;
-    max-width: 1000px;
-}
-
-/* Small editorial introduction */
-
-.hero-connect .container::before {
-    content: "A CHURCH FAMILY IN SINGAPORE";
-
-    display: block;
-
-    margin-bottom: 2rem;
-
-    color: var(--connect-blue);
-    font-family: "Roboto", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-}
-
-/* Main heading */
-
 .hero-connect h1 {
-    max-width: 900px;
-    margin: 0 auto;
-
-    color: var(--connect-paper);
-
-    font-family: "DM Serif Display", serif;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
     font-weight: 400;
-
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-
-    text-wrap: balance;
+    color: #303b35;
+    margin-bottom: 20px;
 }
-
-/* Hero subtitle */
 
 .hero-connect p {
-    max-width: 620px;
-    margin: 2rem auto 0;
-
-    color: rgba(255, 249, 240, 0.85);
-
-    font-family: "Roboto", sans-serif;
-    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-
-    line-height: 1.8;
+    font-family: 'Roboto', sans-serif;
+    font-size: 17px;
+    color: #777b76;
+    letter-spacing: 0.3px;
+    margin-bottom: 0;
 }
 
-/* Decorative bottom mark */
-
-.hero-connect .container::after {
-    content: "—  LET'S CONNECT  —";
-
-    display: block;
-
-    margin-top: 3rem;
-
-    color: var(--connect-clay-light);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-}
-
-
-/* =====================================================
-   03. MAIN CONTACT SECTION
-===================================================== */
+/* =====================================
+   CONTACT INFORMATION
+===================================== */
 
 .content-section {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    padding: clamp(4rem, 7vw, 7rem) 1.5rem !important;
-
-    background: var(--connect-cream);
+    padding-top: 85px !important;
+    padding-bottom: 85px !important;
 }
 
-/* Soft decorative background */
-
-.content-section::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    top: 4rem;
-    right: -10rem;
-
-    width: 25rem;
-    height: 25rem;
-
-    border-radius: 42% 58% 63% 37% / 43% 40% 60% 57%;
-
-    background: var(--connect-blue);
-    opacity: 0.2;
-
-    transform: rotate(-15deg);
+.content-section .row:first-child {
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
 }
-
-/* Section headings */
 
 .content-section h5 {
-    color: var(--connect-ink);
-
-    font-family: "DM Serif Display", serif;
-    font-size: 1.65rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 25px;
     font-weight: 400;
+    color: #303b35;
+    margin-bottom: 18px;
 }
 
-
-/* =====================================================
-   04. CONTACT INFORMATION CARDS
-===================================================== */
-
-/* Contact information row */
-
-.content-section > .container > .row:first-child {
-    display: flex;
-    flex-wrap: wrap;
-
-    row-gap: 1.5rem;
-
-    margin-bottom: clamp(4rem, 6vw, 6rem) !important;
+.content-section p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #737873;
 }
 
-/* Individual contact cards */
-
-.content-section > .container > .row:first-child > div {
-    position: relative;
-
-    padding: 2.5rem 1.5rem;
-
-    background: var(--connect-paper);
-
-    border: 1px solid var(--connect-border);
-    border-radius: 4px;
-
-    box-shadow:
-        0 12px 35px rgba(47, 65, 86, 0.045);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+/* Contact links */
+.content-section a:not(.btn) {
+    color: #737873;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
-.content-section > .container > .row:first-child > div:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 18px 40px rgba(47, 65, 86, 0.09);
+.content-section a:not(.btn):hover {
+    color: #a17b50;
 }
 
-/* Small decorative line */
+/* =====================================
+   SOCIAL MEDIA
+===================================== */
 
-.content-section > .container > .row:first-child > div::before {
-    content: "";
-
-    display: block;
-
-    width: 35px;
-    height: 2px;
-
-    margin: 0 auto 1.5rem;
-
-    background: var(--connect-clay);
+.content-section .row:nth-child(2) {
+    margin-top: 65px;
+    margin-bottom: 85px !important;
 }
 
-/* Contact card heading */
-
-.content-section > .container > .row:first-child h5 {
-    margin-bottom: 1rem;
-
-    color: var(--connect-ink);
-
-    font-size: 1.7rem;
+.content-section .row:nth-child(2) h5 {
+    margin-bottom: 25px;
 }
 
-/* Contact details */
-
-.content-section > .container > .row:first-child p {
-    margin: 0;
-
-    color: var(--connect-ink-soft);
-
-    font-family: "Roboto", sans-serif;
-    font-size: 0.95rem;
-
-    line-height: 1.8;
-}
-
-
-/* =====================================================
-   05. SOCIAL MEDIA SECTION
-===================================================== */
-
-.content-section > .container > .row:nth-child(2) {
-    margin-bottom: clamp(4rem, 7vw, 6rem) !important;
-}
-
-/* Social heading */
-
-.content-section > .container > .row:nth-child(2) h5 {
-    margin-bottom: 1.75rem;
-
-    color: var(--connect-ink);
-    font-size: clamp(2rem, 3vw, 2.6rem);
-}
-
-/* Social buttons */
-
+/* Remove Bootstrap button appearance */
 .content-section .btn-outline-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 125px;
-
-    margin: 0.4rem !important;
-    padding: 0.8rem 1.5rem;
-
-    border: 1px solid var(--connect-ink);
-    border-radius: 2px;
-
     background: transparent;
-
-    color: var(--connect-ink);
-
-    font-family: "Roboto", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-
-    letter-spacing: 0.06em;
-
-    transition:
-        color 0.25s ease,
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.25s ease;
+    border: none;
+    border-bottom: 1px solid #b5a48e;
+    border-radius: 0;
+    color: #59645b;
+    padding: 9px 18px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
 }
 
 .content-section .btn-outline-primary:hover {
-    background: var(--connect-ink);
-    border-color: var(--connect-ink);
-
-    color: var(--connect-paper);
-
-    transform: translateY(-3px);
+    background: transparent;
+    border-color: #303b35;
+    color: #303b35;
 }
 
+/* =====================================
+   CONTACT FORM
+===================================== */
 
-/* =====================================================
-   06. CONTACT FORM
-   Editorial paper-card treatment
-===================================================== */
-
-/* Form layout */
-
-.content-section > .container > .row:last-child {
-    align-items: center;
+.content-section .row:last-child {
+    margin-top: 30px;
 }
 
-/* Form container */
-
-.content-section > .container > .row:last-child > div {
-    width: 100%;
-    max-width: 680px;
-
-    padding: clamp(2rem, 5vw, 3.5rem);
-
-    background: var(--connect-paper);
-
-    border: 1px solid var(--connect-border);
-    border-radius: 4px;
-
-    box-shadow:
-        0 18px 50px rgba(47, 65, 86, 0.07);
+.content-section .row:last-child h5 {
+    font-size: 32px;
+    margin-bottom: 35px !important;
 }
 
-/* Form heading */
-
-.content-section > .container > .row:last-child h5 {
-    margin-bottom: 2rem !important;
-
-    color: var(--connect-ink);
-
-    font-family: "DM Serif Display", serif;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 400;
+#contactForm {
+    max-width: 650px;
+    margin: 0 auto;
 }
-
-/* Form spacing */
-
-#contactForm .mb-3 {
-    margin-bottom: 1.5rem !important;
-}
-
-/* Input fields */
 
 #contactForm .form-control {
-    min-height: 54px;
-
-    padding: 0.9rem 1rem;
-
-    border: 1px solid var(--connect-border);
-    border-radius: 2px;
-
-    background: #FFFFFF;
-
-    color: var(--connect-ink);
-
-    font-family: "Roboto", sans-serif;
-    font-size: 1rem;
-
+    background-color: #f8f8f6;
+    border: none;
+    border-bottom: 1px solid #deded7;
+    border-radius: 0;
+    padding: 15px 16px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #303b35;
     box-shadow: none;
-
-    transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: border-color 0.3s ease;
 }
 
-/* Message field */
+#contactForm .form-control:focus {
+    background-color: #fff;
+    border-bottom: 1px solid #8c9a8c;
+    box-shadow: none;
+}
 
-#contactForm textarea.form-control {
-    min-height: 160px;
+#contactForm textarea {
     resize: vertical;
 }
 
-/* Placeholder */
-
 #contactForm .form-control::placeholder {
-    color: #929B9F;
-    opacity: 1;
+    color: #999d98;
 }
 
-/* Focus state */
-
-#contactForm .form-control:focus {
-    border-color: var(--connect-blue-dark);
-
-    box-shadow:
-        0 0 0 3px rgba(86, 124, 141, 0.12);
-
-    outline: none;
-}
-
-/* Submit button */
-
+/* Send button */
 #contactForm .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 160px;
-
-    padding: 0.9rem 2rem;
-
-    border: 1px solid var(--connect-ink);
-    border-radius: 2px;
-
-    background: var(--connect-ink);
-
-    color: var(--connect-paper);
-
-    font-family: "Roboto", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-
-    box-shadow: none;
-
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.25s ease;
+    background-color: #536456;
+    border: 1px solid #536456;
+    border-radius: 0;
+    padding: 13px 38px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    transition: all 0.3s ease;
 }
 
 #contactForm .btn-primary:hover {
-    background: var(--connect-clay);
-    border-color: var(--connect-clay);
-
-    color: white;
-
-    transform: translateY(-3px);
+    background-color: transparent;
+    color: #536456;
+    border-color: #536456;
 }
 
-#contactForm .btn-primary:focus-visible {
-    outline: 2px solid var(--connect-clay);
-    outline-offset: 4px;
-}
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
-
-/* =====================================================
-   07. FOOTER
-   Preserve existing footer content
-===================================================== */
-
-.footer {
-    position: relative;
-    overflow: hidden;
-
-    margin-top: 0 !important;
-    padding: 3.5rem 1.5rem;
-
-    background: var(--connect-ink);
-
-    color: var(--connect-paper);
-}
-
-.footer p {
-    margin-bottom: 0.8rem;
-
-    color: rgba(255, 249, 240, 0.78);
-
-    font-family: "Roboto", sans-serif;
-    font-size: 0.85rem;
-
-    line-height: 1.8;
-}
-
-.footer p:first-child {
-    color: var(--connect-paper);
-
-    font-family: "DM Serif Display", serif;
-    font-size: 1.5rem;
-}
-
-.footer a {
-    color: var(--connect-blue);
-
-    text-decoration: none;
-
-    transition: color 0.25s ease;
-}
-
-.footer a:hover {
-    color: var(--connect-clay-light);
-    text-decoration: underline;
-}
-
-
-/* =====================================================
-   08. TABLET
-===================================================== */
-
-@media (max-width: 991.98px) {
+@media (max-width: 768px) {
 
     .hero-connect {
-        min-height: 55vh;
+        padding: 75px 20px !important;
     }
 
     .hero-connect h1 {
-        max-width: 750px;
+        font-size: 43px;
     }
-
-    .content-section > .container > .row:first-child > div {
-        padding: 2rem 1rem;
-    }
-}
-
-
-/* =====================================================
-   09. MOBILE
-===================================================== */
-
-@media (max-width: 767.98px) {
-
-    /* HERO */
-
-    .hero-connect {
-        min-height: 60vh;
-        padding: 5rem 1.25rem;
-    }
-
-    .hero-connect .container::before {
-        margin-bottom: 1.5rem;
-
-        font-size: 0.7rem;
-        letter-spacing: 0.12em;
-    }
-
-    .hero-connect h1 {
-        font-size: clamp(3rem, 11vw, 4.5rem);
-        line-height: 1.08;
-    }
-
-    .hero-connect p {
-        margin-top: 1.5rem;
-
-        font-size: 1.1rem;
-        line-height: 1.7;
-    }
-
-    .hero-connect .container::after {
-        margin-top: 2rem;
-    }
-
-
-    /* MAIN SECTION */
 
     .content-section {
-        padding: 3.5rem 1.25rem !important;
+        padding-top: 55px !important;
+        padding-bottom: 55px !important;
     }
 
-
-    /* CONTACT CARDS */
-
-    .content-section > .container > .row:first-child {
-        row-gap: 1rem;
-        margin-bottom: 3.5rem !important;
+    .content-section .row:first-child .col-md-4 {
+        margin-bottom: 35px;
     }
 
-    .content-section > .container > .row:first-child > div {
-        padding: 2rem 1.25rem;
+    .content-section .row:nth-child(2) {
+        margin-top: 35px;
+        margin-bottom: 55px !important;
     }
 
-    .content-section > .container > .row:first-child h5 {
-        font-size: 1.6rem;
+    .content-section .row:last-child h5 {
+        font-size: 27px;
     }
 
-
-    /* SOCIAL MEDIA */
-
-    .content-section > .container > .row:nth-child(2) {
-        margin-bottom: 3.5rem !important;
-    }
-
-    .content-section > .container > .row:nth-child(2) h5 {
-        font-size: 2.1rem;
-    }
-
-    .content-section .btn-outline-primary {
-        min-width: 115px;
-        padding: 0.75rem 1rem;
-    }
-
-
-    /* CONTACT FORM */
-
-    .content-section > .container > .row:last-child > div {
-        padding: 2rem 1.25rem;
-    }
-
-    .content-section > .container > .row:last-child h5 {
-        font-size: 2.2rem;
-    }
-
-    #contactForm .form-control {
-        min-height: 52px;
-        font-size: 16px;
-    }
-
-    #contactForm textarea.form-control {
-        min-height: 140px;
-    }
-
-
-    /* FOOTER */
-
-    .footer {
-        padding: 3rem 1.25rem;
-    }
-
-    .footer p {
-        font-size: 0.8rem;
+    #contactForm {
+        padding: 0 10px;
     }
 }
-
-
-/* =====================================================
-   10. SMALL MOBILE
-===================================================== */
-
-@media (max-width: 400px) {
-
-    .hero-connect h1 {
-        font-size: 2.8rem;
-    }
-
-    .content-section .btn-outline-primary {
-        min-width: 105px;
-        margin: 0.25rem !important;
-        padding: 0.7rem 0.85rem;
-        font-size: 0.78rem;
-    }
-
-    .content-section > .container > .row:last-child > div {
-        padding: 1.5rem 1rem;
-    }
-}
-
-
-/* =====================================================
-   11. ACCESSIBILITY — REDUCED MOTION
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .hero-connect *,
-    .hero-connect *::before,
-    .hero-connect *::after,
-    .content-section *,
-    .content-section *::before,
-    .content-section *::after,
-    .footer * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* END OF CONNECT PAGE STYLES */
