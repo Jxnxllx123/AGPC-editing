@@ -11,11 +11,13 @@
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         
-        <link rel="stylesheet" href="CSS/global.css">
-        <link href="CSS/style.css" type="text/css" rel="stylesheet">
-        <link rel="stylesheet" href="CSS/connect.css">
-        
+        <!-- Bootstrap first -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <!-- Your existing styles -->
+        <link rel="stylesheet" href="CSS/global.css">
+        <link rel="stylesheet" href="CSS/style.css">
+        <link rel="stylesheet" href="CSS/connect.css">
         
         <!-- Utils first -->
         <script src="utils.js"></script>
@@ -44,7 +46,7 @@
                 <!-- Logo on the LEFT -->
                 <a class="navbar-brand d-flex align-items-center customlink" href="index.html">
                     <img src="Images/agpc-logo-new-a3-crop_orig.jpg" alt="Church Logo" class="navbar-logo">
-                    <span class="navbar-text"data-en="Abundant Grace Presbyterian Church"
+                    <span class="navbar-text" data-en="Abundant Grace Presbyterian Church"
                       data-zh="嘉恩堂长老会">
                     Abundant Grace Presbyterian Church</span>
                 </a>
@@ -106,7 +108,7 @@
         </nav>
 
         <!-- HERO -->
-        <section class="hero-section hero-connect text-center py-5" style="background-color:#f3f4f6;">
+        <section class="hero-section hero-connect text-center py-5">
         <div class="container">
             <h1 data-en="Connect With Us" data-zh="联系我们">Connect With Us</h1>
             <p data-en="We would love to hear from you" data-zh="我们期待您的联系">
@@ -149,7 +151,12 @@
                 <h5 class="text-center mb-3" data-en="Send Us a Message" data-zh="发送信息">Send Us a Message</h5>
                 <form id="contactForm">
                 <div class="mb-3">
-                    <input type="text" class="form-control" placeholder="Name" data-en-placeholder="Name" data-zh-placeholder="姓名" required>
+                    <label for="contactName" class="form-label"
+                    data-en="Name" data-zh="姓名">Name</label>
+                    
+                    <input type="text" id="contactName" name="name"
+                    class="form-control" placeholder="Name"
+                    data-en-placeholder="Name" data-zh-placeholder="姓名" required>
                 </div>
                 <div class="mb-3">
                     <input type="email" class="form-control" placeholder="Email" data-en-placeholder="Email" data-zh-placeholder="邮箱" required>
