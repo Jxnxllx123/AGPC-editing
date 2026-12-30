@@ -365,56 +365,51 @@ function renderMinistryPanel(button) {
         tab.setAttribute("aria-pressed", String(active));
     });
 
-    /* =====================================
-       FELLOWSHIP
-       ===================================== */
-
-    if (ministry === "fellowship") {
-        const fellowship = data.fellowship;
-
-        const groupIndex = {
-          "youth": 1,
-          "young-adults": 2,
-          "evening": 4
-      }[panelKey];
-       
-        const introduction = fellowship[0]?.text?.[lang];
-
-        if (introduction) {
-            panel.appendChild(
-                createElement(
-                    "p",
-                    "editorial-data-intro",
-                    introduction
-                )
-            );
-        }
-
-        const item = fellowship[groupIndex];
-
+    
+   /* =====================================
+      FELLOWSHIP
+      ===================================== */
+   
+   if (ministry === "fellowship") {
+   
+       const fellowship = data.fellowship;
+   
+       // Match the selected tab to the correct data index
+       const groupIndex = {
+           "youth": 0,
+           "young-adults": 1,
+           "evening": 2,
+           "adult-groups": 3
+       }[panelKey];
+   
+       const item = fellowship[groupIndex];
+   
+       // Update the fellowship photos
        updateMinistryMainImage(
-          section,
-          item,
-          lang,
-          "Images/Ministries/fellowship.png"
-      );
+           section,
+           item,
+           lang,
+           "Images/Ministries/fellowship.png"
+       );
+   
+       // Display the selected fellowship description
+       if (item) {
+           panel.appendChild(renderEntry(item, lang));
+       } else {
+           panel.appendChild(
+               createElement(
+                   "p",
+                   "editorial-empty",
+                   lang === "zh"
+                       ? "此团契的资料暂未提供。"
+                       : "Details for this fellowship are not available yet."
+               )
+           );
+       }
+   
+       return;
+   }
 
-        if (item) {
-            panel.appendChild(renderEntry(item, lang));
-        } else {
-            panel.appendChild(
-                createElement(
-                    "p",
-                    "editorial-empty",
-                    lang === "zh"
-                        ? "此团契的资料暂未提供。"
-                        : "Details for this fellowship are not available yet."
-                )
-            );
-        }
-
-        return;
-    }
 
     /* =====================================
        EDUCATION
