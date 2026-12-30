@@ -66,9 +66,10 @@ const STUDENTCARE_DATA = [
     ],
     images: [
       // Add your actual image paths here
-      // "Images/Ministries/Student Care/activity-1.jpg",
-      // "Images/Ministries/Student Care/activity-2.jpg",
-      // "Images/Ministries/Student Care/activity-3.jpg"
+      "Images/Ministries/Student care (1).jpg",
+      "Images/Ministries/Student care (2).jpg",
+      "Images/Ministries/Student care (3).jpg",
+      "Images/Ministries/Student care (4).jpg"
     ]
   },
 
