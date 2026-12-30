@@ -9,9 +9,10 @@ const EDUCATION_DATA = [
   {
     title: { en: "Youth & Young Adults", zh: "青少年及青年" },
     images: [
-      "Images/Ministries/Sunday School/Youth Sunday School (1).jpg",
-      "Images/Ministries/Sunday School/Youth Sunday School (2).jpg",
-      "Images/Ministries/Sunday School/Youth Sunday School (3).jpg"
+      "Images/Ministries/Sunday school group (1).jpg",
+      "Images/Ministries/Sunday school group (2).jpg",
+      "Images/Ministries/Sunday school group (3).jpg",
+      "Images/Ministries/Sunday school group (4).jpg"
     ],
     schedule: { en: "Sunday · 9:00–10:30am", zh: "星期日 · 9:00–10:30" },
   },
