@@ -22,10 +22,16 @@ function updateMinistryMainImage(section, item, lang, fallbackSrc) {
 
     if (!collage) return;
 
-    // Use up to 3 photos from the selected tab.
+
     const images = item?.images?.length
-        ? item.images.slice(0, 3)
-        : [fallbackSrc];
+       ? item.images
+       : fallbackSrc
+           ? [fallbackSrc]
+           : [];
+      if (!images.length) {
+          collage.replaceChildren();
+          return;
+      }
 
     // Set the collage layout according to the number of photos.
     collage.classList.remove("layout-one", "layout-two", "layout-many");
@@ -52,15 +58,20 @@ function updateMinistryMainImage(section, item, lang, fallbackSrc) {
         image.loading = index === 0 ? "eager" : "lazy";
 
         // If a photo is missing, fall back to the existing ministry image.
-        image.addEventListener("error", function handleImageError() {
-            image.removeEventListener("error", handleImageError);
+       image.addEventListener("error", function handleImageError() {
 
-            if (image.src !== new URL(fallbackSrc, document.baseURI).href) {
-                image.src = fallbackSrc;
-            } else {
-                image.hidden = true;
-            }
-        });
+       image.removeEventListener("error", handleImageError);
+   
+       if (
+           fallbackSrc &&
+           image.src !== new URL(fallbackSrc, document.baseURI).href
+       ) {
+           image.src = fallbackSrc;
+       } else {
+           image.hidden = true;
+       }
+   
+   });
 
         collage.appendChild(image);
     });
@@ -231,32 +242,63 @@ function renderEntry(item, lang) {
     });
 
     // General description
-    if (item.text) {
-        entry.appendChild(
-            createElement(
-                "p",
-                "editorial-entry-description",
-                item.text[lang] || item.text.en || ""
-            )
-        );
-    }
+   if (item.text || item.description) {
+       entry.appendChild(
+           createElement(
+               "p",
+               "editorial-entry-description",
+               item.description?.[lang] ||
+               item.text?.[lang] ||
+               item.description?.en ||
+               item.text?.en ||
+               ""
+           )
+       );
+   }
+   
+   // Audience
+   if (item.audience) {
+       entry.appendChild(
+           createElement(
+               "p",
+               "editorial-detail",
+               `${lang === "zh" ? "适合对象：" : "For: "}${
+                   item.audience[lang] || item.audience.en || ""
+               }`
+           )
+       );
+   }
+   
+   // Welcome message
+   if (item.welcomeMessage) {
+       entry.appendChild(
+           createElement(
+               "p",
+               "editorial-entry-description",
+               item.welcomeMessage[lang] ||
+               item.welcomeMessage.en ||
+               ""
+           )
+       );
+   }
 
-    // Activity list
-    if (item.activities?.length) {
-        const list = createElement("ul", "editorial-activity-list");
-
-        item.activities.forEach(activity => {
-            list.appendChild(
-                createElement(
-                    "li",
-                    "",
-                    activity[lang] || activity.en || ""
-                )
-            );
-        });
-
-        entry.appendChild(list);
-    }
+   // Activity list
+   const activities =
+       item.activities?.[lang] ||
+       item.activities?.en ||
+       [];
+   
+   if (activities.length) {
+       const list = createElement("ul", "editorial-activity-list");
+   
+       activities.forEach(activity => {
+           list.appendChild(
+               createElement("li", "", activity)
+           );
+       });
+   
+       entry.appendChild(list);
+   }
 
     // Parent testimonials
     if (item.testimonials?.length) {
@@ -400,7 +442,7 @@ function renderMinistryPanel(button) {
 
         if (panelKey === "sunday-school") {
 
-           updateMinistryMainImage(section, education[1], lang);
+           updateMinistryMainImage(section, education[1], lang, "Images/Ministries/education.png");
             // All supplied Sunday School classes
             education.slice(1).forEach(item => {
                 panel.appendChild(renderEntry(item, lang));
@@ -442,6 +484,15 @@ function renderMinistryPanel(button) {
                )
            );
        }
+
+      const firstItem = studentCare.find(item => item.images?.length);
+
+      updateMinistryMainImage(
+          section,
+          firstItem,
+          lang,
+          "Images/Ministries/student-care.png"
+      );
    
        let items = [];
    
@@ -476,11 +527,12 @@ function renderMinistryPanel(button) {
                )
            );
        }
+     
    
        return;
    }
 
-   /* =====================================
+ /* =====================================
    MUSIC MINISTRY
    ===================================== */
    
@@ -490,6 +542,13 @@ function renderMinistryPanel(button) {
    
        const item = music.find(entry =>
            entry.id === panelKey
+       );
+   
+       updateMinistryMainImage(
+           section,
+           item,
+           lang,
+           "Images/Ministries/Choir.jpeg"
        );
    
        if (item) {
@@ -508,7 +567,6 @@ function renderMinistryPanel(button) {
    
        return;
    }
-
    /* =====================================
    PRAYER & CARE MINISTRY
    ===================================== */
@@ -570,6 +628,12 @@ function renderMinistryPanel(button) {
                )
            );
        }
+      updateMinistryMainImage(
+          section,
+          item,
+          lang,
+          "Images/Ministries/Chinese Migrant Worker (1).jpg"
+      );
    
        return;
    }
