@@ -16,25 +16,26 @@ function getEditorialLanguage() {
 
 
 
-
 function updateMinistryMainImage(section, item, lang, fallbackSrc) {
     const collage = section.querySelector(".editorial-collage");
 
     if (!collage) return;
 
-
     const images = item?.images?.length
-       ? item.images
-       : fallbackSrc
-           ? [fallbackSrc]
-           : [];
-      if (!images.length) {
-          collage.replaceChildren();
-          return;
-      }
+        ? item.images
+        : fallbackSrc
+            ? [fallbackSrc]
+            : [];
 
-    // Set the collage layout according to the number of photos.
-    collage.classList.remove("layout-one", "layout-two", "layout-many");
+    collage.replaceChildren();
+
+    collage.classList.remove(
+        "layout-one",
+        "layout-two",
+        "layout-many"
+    );
+
+    if (!images.length) return;
 
     if (images.length === 1) {
         collage.classList.add("layout-one");
@@ -44,38 +45,32 @@ function updateMinistryMainImage(section, item, lang, fallbackSrc) {
         collage.classList.add("layout-many");
     }
 
-    // Clear the previous tab's photos.
-    collage.replaceChildren();
-
     images.forEach((src, index) => {
         const image = document.createElement("img");
 
         image.className = "editorial-image";
         image.src = src;
+
         image.alt = item?.title?.[lang]
             ? `${item.title[lang]} — ${index + 1}`
             : "Ministry activity photo";
+
         image.loading = index === 0 ? "eager" : "lazy";
 
-        // If a photo is missing, fall back to the existing ministry image.
-       image.addEventListener("error", function handleImageError() {
+        image.addEventListener("error", function handleImageError() {
+            image.removeEventListener("error", handleImageError);
 
-       image.removeEventListener("error", handleImageError);
-   
-       if (
-           fallbackSrc &&
-           image.src !== new URL(fallbackSrc, document.baseURI).href
-       ) {
-           image.src = fallbackSrc;
-       } else {
-           image.hidden = true;
-       }
-   
-   });
+            if (fallbackSrc) {
+                image.src = fallbackSrc;
+            } else {
+                image.hidden = true;
+            }
+        });
 
         collage.appendChild(image);
     });
 }
+
 
 
 function getMinistryData() {
