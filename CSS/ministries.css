@@ -208,68 +208,96 @@
 
 .editorial-collage {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 16px;
     width: 100%;
     aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 6px;
+    padding: 12px;
+    overflow: visible;
 }
 
-/* All collage images */
+/* Individual Polaroid photographs */
 .editorial-collage .editorial-image {
     display: block;
     width: 100%;
     height: 100%;
+    min-width: 0;
     min-height: 0;
+    padding: 8px 8px 24px;
+    background: #fffdf8;
+    border: none;
+    border-radius: 2px;
     object-fit: cover;
-    border-radius: 4px;
-    cursor: zoom-in;
+    box-shadow: 0 5px 14px rgb(0 0 0 / 13%);
+    transition: transform 250ms ease, box-shadow 250ms ease;
 }
 
-/* One photo: fill the entire collage */
+/* Slightly different angles for a natural arrangement */
+.editorial-collage .editorial-image:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.editorial-collage .editorial-image:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+/* One photograph */
 .editorial-collage.layout-one {
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .editorial-collage.layout-one .editorial-image {
-    width: 100%;
-    height: 100%;
+    width: 85%;
+    height: 95%;
+    transform: rotate(-2deg);
 }
 
-/* Two photos: equal columns */
+/* Two photographs */
 .editorial-collage.layout-two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: 1fr;
 }
 
-/* Three or more: one large image and two smaller images */
-.editorial-collage.layout-many .editorial-image:first-child {
-    grid-column: 1;
-    grid-row: 1 / 3;
+/* Three photographs */
+.editorial-collage.layout-many:has(.editorial-image:nth-child(3):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
-.editorial-collage.layout-many .editorial-image:nth-child(2) {
-    grid-column: 2;
-    grid-row: 1;
+.editorial-collage.layout-many:has(.editorial-image:nth-child(3):last-child)
+.editorial-image:first-child {
+    grid-row: span 2;
 }
 
-.editorial-collage.layout-many .editorial-image:nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
+/* Four or more photographs */
+.editorial-collage.layout-many:not(:has(.editorial-image:nth-child(3):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
-/* Mobile screens */
+/* Hover effect */
+.editorial-collage .editorial-image:hover {
+    position: relative;
+    z-index: 2;
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 20%);
+}
+
+/* Mobile */
 @media (max-width: 576px) {
     .editorial-collage {
+        gap: 10px;
+        padding: 8px;
         aspect-ratio: 4 / 3;
-        gap: 6px;
+    }
+
+    .editorial-collage .editorial-image {
+        padding: 5px 5px 16px;
     }
 }
-
-
-
 
 /* Fellowship editorial details */
 
@@ -291,9 +319,8 @@
     box-shadow: 0 8px 30px rgb(47 65 86 / 8%);
 }
 
-#fellowship .editorial-image {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+#fellowship .editorial-collage .editorial-image {
+    aspect-ratio: auto;
 }
 
 #fellowship .editorial-caption {
