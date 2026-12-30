@@ -1,12 +1,5 @@
 const FELLOWSHIP_DATA = [
   {
-    text: {
-      en: "We hope you will grow spiritually at AGPC, receive encouragement, care, and support in your faith. Through fellowship, we share prayer requests and experience the warmth of our church community. You are welcome to join our small groups and fellowships.",
-      zh: "我们希望你能够在嘉恩堂有属灵的成长，得到在信仰方面的鼓励，关怀和支持。通过团契，我们可以互相分享代祷。来感受嘉恩堂的温暖，我们欢迎你加入我们的小组／团契。"
-    }
-  },
-
-  {
       title: {
     en: "Youth Fellowship",
     zh: "少年团契"
