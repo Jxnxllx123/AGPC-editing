@@ -106,7 +106,10 @@ const FELLOWSHIP_DATA = [
   schedule: {
     en: "Sunday · 7:15–8:40pm (except the first Sunday of the month)",
     zh: "星期日 · 晚上7:15–8:40（每月第一个主日除外）"
-  }
+  },
+  images: [
+  "Images/Ministries/Fellowships/Youth & Adult Fellowship.jpg"
+]
 },
   
 {
