@@ -35,6 +35,11 @@ const PRAYERCARE_DATA = [
             ]
         },
         
+        images: [
+            "Images/Ministries/Prayer and sharing (2).jpeg",
+            "Images/Ministries/Prayer and sharing (1).jpg"
+        ]
+        
     },
 
 
@@ -73,7 +78,7 @@ const PRAYERCARE_DATA = [
         },
         
         images: [
-            "Images/Ministries/Prayer and sharing (2).jpg",
+            "Images/Ministries/Prayer and sharing (2).jpeg",
             "Images/Ministries/Prayer and sharing (1).jpg"
         ]
     }
