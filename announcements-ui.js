@@ -118,94 +118,99 @@ document.addEventListener("DOMContentLoaded", function () {
        LOAD ANNOUNCEMENTS
     ===================================== */
 
-    function renderAnnouncements() {
 
-        const hasAnnouncements =
-            typeof ANNOUNCEMENTS !== "undefined" &&
-            Array.isArray(ANNOUNCEMENTS) &&
-            ANNOUNCEMENTS.length > 0;
+function renderAnnouncements() {
 
-        if (!hasAnnouncements) {
-            showEmptyAnnouncements();
-            return;
-        }
+    // Only keep announcements with valid image paths
+    const validAnnouncements =
+        typeof ANNOUNCEMENTS !== "undefined" &&
+        Array.isArray(ANNOUNCEMENTS)
+            ? ANNOUNCEMENTS.filter(function(item) {
+                return item &&
+                       typeof item.image === "string" &&
+                       item.image.trim() !== "";
+              })
+            : [];
 
-        announcementContainer.classList.remove(
-            "no-announcements"
-        );
-
-        if (controls) {
-            controls.style.display = "";
-        }
-
-        announcementContainer.innerHTML =
-            ANNOUNCEMENTS.map(function (item) {
-
-                return `
-                    <div class="swiper-slide">
-                        <img
-                            src="${item.image}"
-                            alt="${item.alt || "Church announcement"}"
-                            draggable="false"
-                        >
-                    </div>
-                `;
-
-            }).join("");
-
-
-        /* =================================
-           INITIALISE SWIPER
-        ================================= */
-
-        const hasMultipleAnnouncements =
-            ANNOUNCEMENTS.length > 1;
-
-        if (!hasMultipleAnnouncements && controls) {
-            controls.style.display = "none";
-        }
-
-        const shouldReduceMotion =
-            window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
-
-        swiperInstance = new Swiper(swiperElement, {
-
-            slidesPerView: 1,
-            spaceBetween: 20,
-
-            loop: hasMultipleAnnouncements,
-
-            autoplay: hasMultipleAnnouncements && !shouldReduceMotion
-                ? {
-                    delay: 5000,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true
-                }
-                : false,
-
-            pagination: {
-                el: ".announcements-pagination",
-                clickable: true
-            },
-
-            navigation: {
-                nextEl: ".announcements-next",
-                prevEl: ".announcements-prev"
-            },
-
-            speed: 700,
-
-            allowTouchMove: hasMultipleAnnouncements,
-
-            keyboard: {
-                enabled: true
-            }
-
-        });
-
+    // No valid announcements
+    if (validAnnouncements.length === 0) {
+        showEmptyAnnouncements();
+        return;
     }
+
+    // Announcements exist
+    announcementContainer.classList.remove(
+        "no-announcements"
+    );
+
+    if (controls) {
+        controls.style.display = "";
+    }
+
+    announcementContainer.innerHTML =
+        validAnnouncements.map(function(item) {
+
+            return `
+                <div class="swiper-slide">
+                    <img
+                        src="${item.image}"
+                        alt="${item.alt || "Church announcement"}"
+                        draggable="false"
+                    >
+                </div>
+            `;
+
+        }).join("");
+
+    // Initialise Swiper
+    const hasMultipleAnnouncements =
+        validAnnouncements.length > 1;
+
+    if (!hasMultipleAnnouncements && controls) {
+        controls.style.display = "none";
+    }
+
+    const shouldReduceMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+    swiperInstance = new Swiper(swiperElement, {
+
+        slidesPerView: 1,
+        spaceBetween: 20,
+
+        loop: hasMultipleAnnouncements,
+
+        autoplay: hasMultipleAnnouncements && !shouldReduceMotion
+            ? {
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            }
+            : false,
+
+        pagination: {
+            el: ".announcements-pagination",
+            clickable: true
+        },
+
+        navigation: {
+            nextEl: ".announcements-next",
+            prevEl: ".announcements-prev"
+        },
+
+        speed: 700,
+
+        allowTouchMove: hasMultipleAnnouncements,
+
+        keyboard: {
+            enabled: true
+        }
+
+    });
+
+}
 
 
     /* =====================================
