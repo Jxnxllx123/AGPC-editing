@@ -32,12 +32,12 @@ window.EVENTS = [
     type: "recurring",
     recurrence: "monthly",
 
-    image: "Images/Events/prayer-gathering.jpg"
+    image: "Images/Events/Prayer and sharing.jpg"
   },
 
 
   // =======================================================
-  // YOUTH FELLOWSHIP
+  // YOUNG ADULT FELLOWSHIP
   // =======================================================
 
   {
@@ -61,7 +61,7 @@ window.EVENTS = [
     recurrence: "weekly",
 
     skipFifthSaturday: true,
-    image: "Images/Events/youth-fellowship.jpg"
+    image: "Images/Events/Young Adult Fellowship.jpeg"
   },
 
 
@@ -89,7 +89,7 @@ window.EVENTS = [
     type: "recurring",
     recurrence: "weekly",
 
-    image: "Images/Events/junior-youth.jpg"
+    image: "Images/Events/Junior Youth Fellowship.jpeg"
   },
 
 
@@ -117,7 +117,7 @@ window.EVENTS = [
     type: "recurring",
     recurrence: "weekly",
 
-    image: "Images/Events/choir.jpg"
+    image: "Images/Events/Choir.jpeg"
   },
 
   {
@@ -140,7 +140,7 @@ window.EVENTS = [
     type: "recurring",
     recurrence: "biweekly",
 
-    image: "Images/Events/migrant-workers.jpg"
+    image: "Images/Events/Chinese Migrant Worker.jpg"
   }
 
 
