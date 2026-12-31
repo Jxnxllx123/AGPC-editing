@@ -33,7 +33,8 @@ const PRAYERCARE_DATA = [
                 "分享感恩事项与见证",
                 "为教会及各项事工祷告"
             ]
-        }
+        },
+        
     },
 
 
@@ -69,7 +70,12 @@ const PRAYERCARE_DATA = [
                 "建立真挚的关系",
                 "在人生不同阶段彼此陪伴与扶持"
             ]
-        }
+        },
+        
+        images: [
+            "Images/Ministries/Prayer and sharing (2).jpg",
+            "Images/Ministries/Prayer and sharing (1).jpg"
+        ]
     }
 
 ];
