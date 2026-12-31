@@ -1250,6 +1250,179 @@
 }
 
 
+/* =========================================
+   ANNOUNCEMENT EMPTY STATE
+========================================= */
+
+.announcement-empty {
+
+    width: 100%;
+    min-height: 340px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 55px 25px;
+
+    background: #f7f4ed;
+
+    border: 1px solid rgba(120, 105, 80, 0.15);
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+
+/* Decorative icon */
+
+.announcement-empty-icon {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eae4d7;
+
+    color: #897653;
+
+    font-size: 27px;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* Eyebrow */
+
+.announcement-empty-eyebrow {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: #a18a63;
+
+    margin-bottom: 13px;
+
+}
+
+
+/* Heading */
+
+.announcement-empty h3 {
+
+    font-family: "DM Serif Display", serif;
+
+    font-size: clamp(25px, 3vw, 34px);
+
+    font-weight: 400;
+
+    color: #34372f;
+
+    margin-bottom: 13px;
+
+}
+
+
+/* Description */
+
+.announcement-empty p {
+
+    max-width: 430px;
+
+    font-family: "Roboto", sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: #77766e;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* Decorative bottom detail */
+
+.announcement-empty-decoration {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+.announcement-empty-decoration span {
+
+    width: 5px;
+    height: 5px;
+
+    background: #b9a889;
+
+    border-radius: 50%;
+
+}
+
+
+/* Remove unnecessary Swiper spacing */
+
+.announcements-gallery
+.no-announcements {
+
+    width: 100%;
+
+}
+
+.announcements-gallery
+.no-announcements .announcement-empty {
+
+    margin: 0 auto;
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .announcement-empty {
+
+        min-height: 300px;
+
+        padding: 40px 20px;
+
+    }
+
+    .announcement-empty h3 {
+
+        font-size: 26px;
+
+    }
+
+    .announcement-empty p {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
 /* -----------------------------------------------------
    4.6 SHARED HOMEPAGE CARD & SOCIAL STYLES
 ----------------------------------------------------- */
