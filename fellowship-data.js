@@ -70,7 +70,7 @@ const FELLOWSHIP_DATA = [
     ]
   },
     welcomeMessage: {
-    en: "Looking for a community to grow in faith and share life's journey with? Whether you're navigating university, starting your career or simply hoping to connect with others, you're welcome to join us! Come as you are, take part in our discussions and sharing, pray with us, or simply enjoy spending time together. We look forward to getting to know you!",
+    en: "Whether you're navigating university, starting your career or simply hoping to connect with others, you're welcome to join us! Come as you are, take part in our discussions and sharing, pray with us, or simply enjoy spending time together. We look forward to getting to know you!",
     zh: "正在寻找一个能与你一同在信仰中成长、分享人生旅程的群体吗？无论你正在求学、踏入职场，还是单纯希望认识更多朋友，我们都欢迎你的加入！欢迎你自在地参与我们的讨论与分享，与大家一同祷告，或轻松地享受彼此相聚的时光。我们期待认识你！"
   },
     images: [
